@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "talisay",
+    "name": "Talisay Animal Shelter",
+    "location": "Talisay, BTG",
+    "mapQuery": "Talisay, Batangas, Philippines",
+    "lat": 14.0956,
+    "lng": 121.0103,
+    "description": "A calm, welcoming space for dogs and cats to rest, heal and meet their future families.",
+    "about": "Our Talisay shelter is where most rescues land first. Volunteers make sure every new arrival gets a quiet corner, regular meals and plenty of patience while they settle in."
+  },
+  {
+    "slug": "tanauan",
+    "name": "Tanauan Animal Care Shelter",
+    "location": "Tanauan, BTG",
+    "mapQuery": "Tanauan, Batangas, Philippines",
+    "lat": 14.0863,
+    "lng": 121.1497,
+    "description": "A community of foster homes giving shy animals the confidence to start over.",
+    "about": "The Tanauan team works closely with foster families, so shy animals can learn what a real home feels like before they meet their adopters."
+  }
+]
