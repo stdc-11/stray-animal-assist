@@ -1,17 +1,21 @@
-package com.strayassist.backend.commons.exceptions;
+package com.strayassist.backend.commons;
 
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 
 public class ApiException extends RuntimeException {
-
     private final HttpStatus status;
 
     // Per-field messages, keyed by the frontend field name. Empty when the
     // error isn't about specific form fields.
     private final Map<String, String> fields;
 
-    public ApiException(HttpStatus status, String message, Map<String, String> fields) {
+    public ApiException(
+            HttpStatus status,
+            String message,
+            Map<String, String> fields
+    )
+    {
         super(message);
         this.status = status;
         this.fields = fields == null ? Map.of() : fields;

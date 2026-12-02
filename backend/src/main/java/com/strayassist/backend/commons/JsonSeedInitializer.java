@@ -39,9 +39,7 @@ public class JsonSeedInitializer {
             Files.createDirectories(dataDir);
             for (String name : SEED_FILES) {
                 Path target = dataDir.resolve(name);
-                if (Files.exists(target)) {
-                    continue;
-                }
+                if (Files.exists(target)) continue;
                 try (InputStream in = new ClassPathResource("seed/" + name).getInputStream()) {
                     Files.copy(in, target);
                 }

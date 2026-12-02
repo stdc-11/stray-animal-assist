@@ -1,4 +1,4 @@
-package com.strayassist.backend.commons.exceptions;
+package com.strayassist.backend.commons;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -39,10 +39,9 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     // only when there are any.
     @ExceptionHandler(ApiException.class)
     public ProblemDetail handleApi(ApiException ex) {
+
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(ex.getStatus(), ex.getMessage());
-        if (!ex.getFields().isEmpty()) {
-            problem.setProperty("fields", ex.getFields());
-        }
+        if (!ex.getFields().isEmpty()) problem.setProperty("fields", ex.getFields());
         return problem;
     }
 
@@ -51,11 +50,13 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     // Property paths look like "method.param", so we keep only the last part.
     @ExceptionHandler(ConstraintViolationException.class)
     public ProblemDetail handleConstraintViolation(ConstraintViolationException ex) {
+
         Map<String, String> fields = new LinkedHashMap<>();
         for (ConstraintViolation<?> violation : ex.getConstraintViolations()) {
             String path = violation.getPropertyPath().toString();
             fields.putIfAbsent(path.substring(path.lastIndexOf('.') + 1), violation.getMessage());
         }
+
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
         problem.setProperty("fields", fields);
         return problem;
@@ -67,7 +68,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnexpected(Exception ex) {
         log.error("Unhandled exception", ex);
-        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong");
+        return ProblemDetail
+            .forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong");
     }
 
     // Overrides the base class behavior for @Valid failures on request
@@ -79,11 +81,14 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             MethodArgumentNotValidException ex,
             HttpHeaders headers,
             HttpStatusCode status,
-            WebRequest request) {
+            WebRequest request
+    )
+    {
         Map<String, String> fields = new LinkedHashMap<>();
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
             fields.putIfAbsent(error.getField(), error.getDefaultMessage());
         }
+
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
         problem.setProperty("fields", fields);
         return handleExceptionInternal(ex, problem, headers, HttpStatus.BAD_REQUEST, request);

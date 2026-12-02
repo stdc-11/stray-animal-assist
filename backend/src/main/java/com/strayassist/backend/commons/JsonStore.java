@@ -32,7 +32,11 @@ public class JsonStore {
 
     // Data folder comes from app.data-dir, default ./data (relative to where
     // the app is started).
-    public JsonStore(ObjectMapper mapper, @Value("${app.data-dir:./data}") String dataDir) {
+    public JsonStore(
+            ObjectMapper mapper,
+            @Value("${app.data-dir:./data}") String dataDir
+    )
+    {
         this.MAPPER = mapper;
         this.DATA_DIR = Path.of(dataDir);
     }
@@ -49,7 +53,12 @@ public class JsonStore {
 
     // Adds one item to the end of the file. Used by the form endpoints.
     // Read, add, and write happen under one write lock so no entry is lost.
-    public <T> void append(String fileName, Class<T> type, T item) {
+    public <T> void append(
+            String fileName,
+            Class<T> type,
+            T item
+    )
+    {
         lock.writeLock().lock();
         try {
             List<T> items = read(fileName, type);
@@ -63,11 +72,13 @@ public class JsonStore {
     // Loads the file as a list of the given type. A missing or empty file
     // counts as an empty list, so submission files don't have to exist
     // before the first submit. Callers must already hold a lock.
-    private <T> List<T> read(String fileName, Class<T> type) {
+    private <T> List<T> read(
+            String fileName,
+            Class<T> type
+    )
+    {
         Path file = DATA_DIR.resolve(fileName);
-        if (!Files.exists(file) || file.toFile().length() == 0) {
-            return new ArrayList<>();
-        }
+        if (!Files.exists(file) || file.toFile().length() == 0) return new ArrayList<>();
         return MAPPER.readValue(
                 file.toFile(),
                 MAPPER.getTypeFactory().constructCollectionType(ArrayList.class, type));
