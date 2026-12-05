@@ -1,4 +1,4 @@
-package com.strayassist.backend.commons;
+package com.strayassist.backend.common;
 
 import java.util.Map;
 import org.springframework.http.HttpStatus;

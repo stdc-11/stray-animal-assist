@@ -1,4 +1,4 @@
-package com.strayassist.backend.commons;
+package com.strayassist.backend.common;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;

@@ -3,7 +3,7 @@ package com.strayassist.backend.shelter;
 import java.util.*;
 
 import org.springframework.stereotype.Component;
-import com.strayassist.backend.commons.JsonStore;
+import com.strayassist.backend.common.JsonStore;
 
 @Component
 public class Shelters {
