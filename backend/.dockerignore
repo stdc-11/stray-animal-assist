@@ -1,2 +1,21 @@
+### Runtime ###
 data/
 uploads/
+
+### Build ###
+.gradle/
+build/
+out/
+
+### Editor ###
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+
+### OS ###
+.DS_Store
+Thumbs.db
+.env
+.env.*
