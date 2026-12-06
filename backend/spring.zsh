@@ -8,6 +8,13 @@ GRADLE_CMD="./gradlew"
 APP_PORT="${SPRING_SERVER_PORT:-8080}"
 DEBUG_PORT="${DEBUG_PORT:-5005}"
 
+fixlf() {
+  for f in "$@"; do
+    [[ -f "$f" ]] || continue
+    tr -d '\r' < "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+  done
+}
+
 usage() {
   cat <<'EOF'
 Usage: ./spring.zsh <command> [profile] [extra gradle args...]
