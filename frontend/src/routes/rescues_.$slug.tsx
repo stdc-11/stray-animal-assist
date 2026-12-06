@@ -1,20 +1,26 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, Heart, MapPin, PawPrint, ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/site/container';
 import { SiteLayout } from '@/components/site/site-layout';
 import { siteButtonClasses } from '@/components/site/site-button';
 import { RescueCard } from '@/components/site/rescue-card';
 import { pageHead } from '@/components/site/page-header';
-import { getRescue, getShelter, rescues } from '@/data/rescues';
+import { getRescue, getRescues, getShelter, orNotFound } from '@/lib/api';
 
 // /rescues/<slug> — detail page for one animal. The `_` in the file name keeps it a separate
 // page instead of nesting it inside the /rescues list page.
 export const Route = createFileRoute('/rescues_/$slug')({
-  // Look up the animal (and its shelter) before the page shows; unknown names show "not found".
-  loader: ({ params }) => {
-    const rescue = getRescue(params.slug);
-    if (!rescue) throw notFound();
-    return { rescue, shelter: getShelter(rescue.shelter)! };
+  // Load the animal, its shelter and similar animals before the page shows; unknown names show
+  // "not found".
+  loader: async ({ params }) => {
+    const rescue = await orNotFound(getRescue(params.slug));
+    const [shelter, sameType] = await Promise.all([
+      getShelter(rescue.shelter),
+      getRescues({ type: rescue.type, status: 'Available' }),
+    ]);
+    // Up to three other animals of the same kind, shown at the bottom.
+    const others = sameType.filter((r) => r.slug !== rescue.slug).slice(0, 3);
+    return { rescue, shelter, others };
   },
   // Tab title and description use the animal's name and details.
   head: ({ loaderData }) =>
@@ -41,11 +47,7 @@ export const Route = createFileRoute('/rescues_/$slug')({
 
 /** The animal's page: photo, details, buttons to apply or see its shelter, and similar animals. */
 function RescueDetail() {
-  const { rescue, shelter } = Route.useLoaderData();
-  // Up to three other animals of the same kind, shown at the bottom.
-  const others = rescues
-    .filter((r) => r.slug !== rescue.slug && r.type === rescue.type)
-    .slice(0, 3);
+  const { rescue, shelter, others } = Route.useLoaderData();
   // The small fact boxes (type, age, gender, shelter).
   const facts = [
     { label: 'Type', value: rescue.type },
@@ -75,7 +77,7 @@ function RescueDetail() {
 
           <div>
             <p className='text-[13px] font-semibold uppercase tracking-[0.12em] text-plum'>
-              Available for adoption
+              {rescue.status === 'Available' ? 'Available for adoption' : rescue.status}
             </p>
             <h1 className='mt-2 text-5xl font-bold tracking-[-0.045em] text-foreground md:text-[64px]'>
               {rescue.name}

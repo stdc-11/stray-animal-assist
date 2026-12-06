@@ -1,19 +1,22 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft, Heart, MapPin, Navigation } from 'lucide-react';
 import { Container } from '@/components/site/container';
 import { SiteLayout } from '@/components/site/site-layout';
 import { siteButtonClasses } from '@/components/site/site-button';
 import { RescueCard } from '@/components/site/rescue-card';
 import { pageHead } from '@/components/site/page-header';
-import { getShelter, rescues } from '@/data/rescues';
+import { getRescues, getShelter, orNotFound } from '@/lib/api';
 
 // /shelters/<slug> — page for one shelter with a map, directions and the animals living there.
 export const Route = createFileRoute('/shelters/$slug')({
-  // Look up the shelter before the page shows; unknown names show "not found".
-  loader: ({ params }) => {
-    const shelter = getShelter(params.slug);
-    if (!shelter) throw notFound();
-    return { shelter };
+  // Load the shelter and the animals living there before the page shows; unknown names show
+  // "not found".
+  loader: async ({ params }) => {
+    const [shelter, residents] = await Promise.all([
+      orNotFound(getShelter(params.slug)),
+      getRescues({ shelter: params.slug, status: 'Available' }),
+    ]);
+    return { shelter, residents };
   },
   head: ({ loaderData }) =>
     loaderData
@@ -38,9 +41,7 @@ export const Route = createFileRoute('/shelters/$slug')({
 
 /** The shelter page. */
 function ShelterPage() {
-  const { shelter } = Route.useLoaderData();
-  // Animals currently at this shelter.
-  const residents = rescues.filter((r) => r.shelter === shelter.slug);
+  const { shelter, residents } = Route.useLoaderData();
 
   return (
     <SiteLayout>

@@ -15,7 +15,7 @@ import {
 import { SiteButton, SiteButtonLink } from './site-button';
 import { SmartLink } from './smart-link';
 import { Container } from './container';
-import { shelters } from '@/data/rescues';
+import type { Shelter } from '@/data/rescues';
 
 // The three "How can you help" cards and where each button goes.
 const actionCards = [
@@ -292,7 +292,7 @@ export function StorySection() {
 }
 
 /** About StrayAssist, the "Our promise" quote, and a card for each shelter. */
-export function AboutSection() {
+export function AboutSection({ shelters }: { shelters: Shelter[] }) {
   return (
     <section id='about' aria-labelledby='about-heading' className='border-t border-border'>
       <Container className='py-[90px] md:py-[110px]'>

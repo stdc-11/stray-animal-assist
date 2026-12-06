@@ -5,10 +5,19 @@ import { Container } from '@/components/site/container';
 import { SiteLayout } from '@/components/site/site-layout';
 import { RescueCard } from '@/components/site/rescue-card';
 import { pageHead } from '@/components/site/page-header';
-import { rescues, shelters } from '@/data/rescues';
+import type { Shelter } from '@/data/rescues';
+import { getRescues, getShelters } from '@/lib/api';
 
 // /rescues — grid of every animal available for adoption, with filters and page numbers.
 export const Route = createFileRoute('/rescues')({
+  // Load the animals that can be adopted and the shelters (for the shelter filter buttons).
+  loader: async () => {
+    const [rescues, shelters] = await Promise.all([
+      getRescues({ status: 'Available' }),
+      getShelters(),
+    ]);
+    return { rescues, shelters };
+  },
   head: () =>
     pageHead(
       'Meet our rescues — StrayAssist',
@@ -21,39 +30,42 @@ export const Route = createFileRoute('/rescues')({
 const PAGE_SIZE = 6;
 
 // Filter button groups shown under the title. "All" means that filter is off.
-const filters = [
-  {
-    key: 'type',
-    label: 'Type',
-    values: [
-      { value: 'All', label: 'All' },
-      { value: 'Dog', label: 'Dog' },
-      { value: 'Cat', label: 'Cat' },
-    ],
-  },
-  {
-    key: 'shelter',
-    label: 'Shelter',
-    values: [
-      { value: 'All', label: 'All' },
-      ...shelters.map((s) => ({ value: s.slug, label: s.location.split(',')[0]! })),
-    ],
-  },
-  {
-    key: 'gender',
-    label: 'Gender',
-    values: [
-      { value: 'All', label: 'All' },
-      { value: 'Male', label: 'Male' },
-      { value: 'Female', label: 'Female' },
-    ],
-  },
-] as const;
+const buildFilters = (shelters: Shelter[]) =>
+  [
+    {
+      key: 'type',
+      label: 'Type',
+      values: [
+        { value: 'All', label: 'All' },
+        { value: 'Dog', label: 'Dog' },
+        { value: 'Cat', label: 'Cat' },
+      ],
+    },
+    {
+      key: 'shelter',
+      label: 'Shelter',
+      values: [
+        { value: 'All', label: 'All' },
+        ...shelters.map((s) => ({ value: s.slug, label: s.location.split(',')[0]! })),
+      ],
+    },
+    {
+      key: 'gender',
+      label: 'Gender',
+      values: [
+        { value: 'All', label: 'All' },
+        { value: 'Male', label: 'Male' },
+        { value: 'Female', label: 'Female' },
+      ],
+    },
+  ] as const;
 
-type FilterKey = (typeof filters)[number]['key'];
+type FilterKey = 'type' | 'shelter' | 'gender';
 
 /** The rescues list page. */
 function RescuePage() {
+  const { rescues, shelters } = Route.useLoaderData();
+  const filters = useMemo(() => buildFilters(shelters), [shelters]);
   // The chosen value for each filter.
   const [selected, setSelected] = useState<Record<FilterKey, string>>({
     type: 'All',
@@ -72,7 +84,7 @@ function RescuePage() {
           (selected.shelter === 'All' || r.shelter === selected.shelter) &&
           (selected.gender === 'All' || r.gender === selected.gender),
       ),
-    [selected],
+    [rescues, selected],
   );
 
   // Split the matching animals into pages. If filters shrink the list, stay on a page that exists.
