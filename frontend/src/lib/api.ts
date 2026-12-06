@@ -1,13 +1,18 @@
 import { notFound } from '@tanstack/react-router';
 import type { Rescue, Shelter } from '@/data/rescues';
 
-/** An error answer from the backend, with its HTTP status (for example 404). */
+/**
+ * An error answer from the backend: its HTTP status (for example 404) and, for a rejected form,
+ * one message per field name.
+ */
 export class ApiError extends Error {
   readonly status: number;
+  readonly fields: Record<string, string>;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, fields: Record<string, string> = {}) {
     super(message);
     this.status = status;
+    this.fields = fields;
   }
 }
 
@@ -17,13 +22,25 @@ const baseUrl = import.meta.env.SSR
   ? ((import.meta.env['VITE_PROXY_TARGET'] as string | undefined) ?? 'http://localhost:8080')
   : '';
 
+async function toApiError(response: Response) {
+  const problem = (await response.json().catch(() => null)) as {
+    detail?: string;
+    fields?: Record<string, string>;
+  } | null;
+  return new ApiError(response.status, problem?.detail ?? response.statusText, problem?.fields);
+}
+
 async function get<T>(path: string): Promise<T> {
   const response = await fetch(`${baseUrl}${path}`);
-  if (!response.ok) {
-    const problem = (await response.json().catch(() => null)) as { detail?: string } | null;
-    throw new ApiError(response.status, problem?.detail ?? response.statusText);
-  }
+  if (!response.ok) throw await toApiError(response);
   return (await response.json()) as T;
+}
+
+// Forms are sent as-is (multipart); the browser sets the content type and boundary itself.
+async function send(path: string, body: FormData) {
+  const response = await fetch(`${baseUrl}${path}`, { method: 'POST', body });
+  if (!response.ok) throw await toApiError(response);
+  return (await response.json()) as { id: string };
 }
 
 /** Turns a 404 from the backend into the router's "not found" page. Other errors pass through. */
@@ -52,4 +69,14 @@ export function getShelters() {
 
 export function getShelter(slug: string) {
   return get<Shelter>(`/api/shelters/${encodeURIComponent(slug)}`);
+}
+
+/** Sends the adoption form (fields and photos). Rejects with an ApiError carrying field messages. */
+export function submitAdoptionApplication(body: FormData) {
+  return send('/api/adoption-applications', body);
+}
+
+/** Sends the stray report form (fields and optional photos). */
+export function submitStrayReport(body: FormData) {
+  return send('/api/stray-reports', body);
 }

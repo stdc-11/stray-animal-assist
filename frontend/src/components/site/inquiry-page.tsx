@@ -1,5 +1,5 @@
 // Full-screen, step-by-step inquiry form used for both adoption applications and rescue reports.
-// Everything is checked in the browser. There is no backend yet, so nothing is sent or saved.
+// Each step is checked in the browser, then the finished form is sent to the backend, which checks it again.
 
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
@@ -12,6 +12,7 @@ import {
   ChoiceGroup,
   clearErrorOnChange,
   ConsentCheckbox,
+  FieldError,
   LocationPicker,
   PhotoDrop,
   SelectField,
@@ -41,6 +42,7 @@ import {
   type FieldErrors,
 } from '@/lib/inquiry-schemas';
 import type { Rescue } from '@/data/rescues';
+import { ApiError, submitAdoptionApplication, submitStrayReport } from '@/lib/api';
 
 /** Which form to show. */
 export type InquiryKind = 'adoption' | 'rescue';
@@ -129,8 +131,12 @@ export function InquiryPage({ kind, animal }: { kind: InquiryKind; animal?: Resc
   const [step, setStep] = useState(0);
   // Error message per field, shown under that field.
   const [errors, setErrors] = useState<FieldErrors>({});
-  // True once the form is complete, to show the thank-you message.
+  // True once the backend has accepted the form, to show the thank-you message.
   const [submitted, setSubmitted] = useState(false);
+  // True while the form is being sent, so it can't be sent twice.
+  const [submitting, setSubmitting] = useState(false);
+  // A message that isn't about one field (server down, photos too large...).
+  const [formError, setFormError] = useState('');
   // Own/rent answer, so the landlord question only shows for renters.
   const [ownership, setOwnership] = useState('');
   // Photos picked for each upload field (kept in the browser only).
@@ -170,16 +176,57 @@ export function InquiryPage({ kind, animal }: { kind: InquiryKind; animal?: Resc
     scrollTop();
   };
 
-  // Pressing Enter on an early step acts like "Continue"; on the last step it finishes the form.
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  // Shows the backend's answer on the form: field messages go under their inputs and the form
+  // jumps to the first step that has one. Anything else becomes a general message.
+  const showSubmitError = (error: unknown) => {
+    if (error instanceof ApiError && error.status === 413) {
+      setFormError('Your photos are too large. Each photo must be 8 MB or smaller.');
+      return;
+    }
+    if (error instanceof ApiError && Object.keys(error.fields).length > 0) {
+      const badStep = steps.findIndex((s) =>
+        [...s.fields, ...s.photos].some((key) => error.fields[key]),
+      );
+      setErrors(error.fields);
+      if (badStep >= 0) {
+        setStep(badStep);
+        scrollTop();
+      } else {
+        setFormError(Object.values(error.fields)[0] ?? 'Something went wrong. Please try again.');
+      }
+      return;
+    }
+    setFormError(
+      error instanceof ApiError
+        ? error.message
+        : 'We couldn’t reach the server. Please check your connection and try again.',
+    );
+  };
+
+  // Pressing Enter on an early step acts like "Continue"; on the last step it sends the form.
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (step < steps.length - 1) return goNext();
-    if (!validateStep(step)) return;
+    if (submitting || !validateStep(step)) return;
 
-    // No backend yet: once every step is valid we just show the thank-you message.
-    // Nothing is sent or saved anywhere.
-    setSubmitted(true);
-    scrollTop();
+    // The typed answers come from the form; the photos are kept in state, so they are added here.
+    const body = new FormData(formRef.current!);
+    for (const key of Object.keys(photos) as PhotoKey[]) {
+      for (const file of photos[key]) body.append(key, file);
+    }
+
+    setSubmitting(true);
+    setFormError('');
+    try {
+      if (adoption) await submitAdoptionApplication(body);
+      else await submitStrayReport(body);
+      setSubmitted(true);
+      scrollTop();
+    } catch (error) {
+      showSubmitError(error);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   // Where the "Back" link goes: the animal's page, the Adopt page, or the Rescues page.
@@ -628,6 +675,8 @@ export function InquiryPage({ kind, animal }: { kind: InquiryKind; animal?: Resc
                     </>
                   )}
 
+                  <FieldError message={formError} />
+
                   {/* Back / Continue / Send buttons. */}
                   <div className='flex flex-wrap items-center gap-3 pt-2'>
                     {step > 0 && (
@@ -635,6 +684,7 @@ export function InquiryPage({ kind, animal }: { kind: InquiryKind; animal?: Resc
                         type='button'
                         variant='secondary'
                         size='lg'
+                        disabled={submitting}
                         onClick={() => {
                           setErrors({});
                           setStep((s) => s - 1);
@@ -649,9 +699,9 @@ export function InquiryPage({ kind, animal }: { kind: InquiryKind; animal?: Resc
                         Continue <ArrowRight className='size-[17px]' />
                       </SiteButton>
                     ) : (
-                      <SiteButton type='submit' size='lg'>
-                        {adoption ? 'Send application' : 'Send report'}{' '}
-                        <ArrowRight className='size-[17px]' />
+                      <SiteButton type='submit' size='lg' disabled={submitting}>
+                        {submitting ? 'Sending…' : adoption ? 'Send application' : 'Send report'}{' '}
+                        {!submitting && <ArrowRight className='size-[17px]' />}
                       </SiteButton>
                     )}
                   </div>
