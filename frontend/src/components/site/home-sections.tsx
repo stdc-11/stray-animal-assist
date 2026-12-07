@@ -16,7 +16,7 @@ import { SiteButton, SiteButtonLink } from './site-button';
 import { SmartLink } from './smart-link';
 import { Container } from './container';
 import type { Shelter } from '@/data/rescues';
-import rescueImageStory from '@/assets/stories/0006119e-2ff4-4f12-b3a8-0c1e28c7cacf.jpg'
+import rescueImageStory from '@/assets/stories/0006119e-2ff4-4f12-b3a8-0c1e28c7cacf.jpg';
 
 // The three "How can you help" cards and where each button goes.
 const actionCards = [
