@@ -2,26 +2,33 @@ package com.strayassist.backend.shelter;
 
 import java.util.*;
 
-import org.springframework.stereotype.Component;
-import com.strayassist.backend.common.JsonStore;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@Component
-public class Shelters {
+import com.strayassist.backend.common.ApiException;
 
-    private static final String FILE = "shelters.json";
-    private final JsonStore STORE;
+@RestController
+@RequestMapping("/api/shelters")
+class ShelterController {
 
-    public Shelters(JsonStore store) {
-        this.STORE = store;
+    private final Shelters shelters;
+
+    ShelterController(Shelters shelters) {
+        this.shelters = shelters;
     }
 
-    public List<Shelter> all() {
-        return STORE.readAll(FILE, Shelter.class);
+    // GET /api/shelters
+    @GetMapping
+    List<Shelter> list() {
+        return shelters.all();
     }
 
-    public Optional<Shelter> find(String slug) {
-        return all().stream()
-                .filter(shelter -> shelter.slug().equals(slug))
-                .findFirst();
+    // GET /api/shelters/{slug}, or a 404 JSON error if the slug doesn't exist
+    @GetMapping("/{slug}")
+    Shelter get(@PathVariable String slug) {
+        return shelters.find(slug)
+                .orElseThrow(() -> ApiException.notFound("Shelter not found"));
     }
 }
