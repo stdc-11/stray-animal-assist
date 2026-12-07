@@ -43,6 +43,7 @@ import {
 } from '@/lib/inquiry-schemas';
 import type { Rescue } from '@/data/rescues';
 import { ApiError, submitAdoptionApplication, submitStrayReport } from '@/lib/api';
+import inquiryBackgroundImage from '@/assets/stories/bfe77a2c-b35c-489c-adf9-9554cf41112d.jpg';
 
 /** Which form to show. */
 export type InquiryKind = 'adoption' | 'rescue';
@@ -238,7 +239,7 @@ export function InquiryPage({ kind, animal }: { kind: InquiryKind; animal?: Resc
         {/* Left photo panel with a short message (large screens only). */}
         <aside className='relative hidden overflow-hidden lg:block'>
           <img
-            src='/' // background image
+            src={inquiryBackgroundImage} // background image
             alt='Rescue animals resting together'
             className='absolute inset-0 size-full object-cover'
             width={1024}

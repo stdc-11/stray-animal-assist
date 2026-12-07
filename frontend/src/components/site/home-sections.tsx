@@ -16,6 +16,7 @@ import { SiteButton, SiteButtonLink } from './site-button';
 import { SmartLink } from './smart-link';
 import { Container } from './container';
 import type { Shelter } from '@/data/rescues';
+import rescueImageStory from '@/assets/stories/0006119e-2ff4-4f12-b3a8-0c1e28c7cacf.jpg'
 
 // The three "How can you help" cards and where each button goes.
 const actionCards = [
@@ -254,7 +255,7 @@ export function StorySection() {
       <Container className='grid items-center gap-12 py-[90px] md:py-[120px] lg:grid-cols-[0.9fr_1.1fr]'>
         <div className='overflow-hidden rounded-2xl bg-accent'>
           <img
-            src='/rescue-story.jpg'
+            src={rescueImageStory}
             alt='A volunteer spending time with a rescued dog'
             className='aspect-[4/3] w-full object-cover'
             loading='lazy'

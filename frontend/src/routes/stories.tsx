@@ -4,6 +4,9 @@ import { Container } from '@/components/site/container';
 import { SiteLayout } from '@/components/site/site-layout';
 import { SiteButtonLink } from '@/components/site/site-button';
 import { PageHeader, pageHead } from '@/components/site/page-header';
+import rescueStoryImage1 from '@/assets/stories/0006119e-2ff4-4f12-b3a8-0c1e28c7cacf.jpg'; // biscuit
+import rescueStoryImage2 from '@/assets/stories/487afa87-ea28-460a-aa30-13bc4e3ac541.jpg'; // ming
+import rescueStoryImage3 from '@/assets/stories/27da2fac-b712-4967-8fa0-8320f6980fba.jpg'; // tisoy
 
 // /stories — rescue stories page.
 export const Route = createFileRoute('/stories')({
@@ -23,7 +26,7 @@ const stories = [
     title: 'A little patience. A lot of love.',
     body: 'Biscuit arrived scared and unsure. With a warm bed, a patient foster family and a whole lot of snacks, he found his confidence again. Today, he greets every visitor like an old friend.',
     steps: ['Rescued from the streets', 'Fostered for six weeks', 'Matched with a loving family'],
-    image: '/', // image here
+    image: rescueStoryImage1, // image here
   },
   {
     name: 'Ming',
@@ -35,6 +38,7 @@ const stories = [
       'Treated for a leg injury',
       'Adopted by a family of four',
     ],
+    image: rescueStoryImage2, // image here
   },
   {
     name: 'Tisoy',
@@ -42,6 +46,7 @@ const stories = [
     title: "It's never too late for a home.",
     body: 'Tisoy spent years on the streets near the market. Volunteers fed him every morning until he trusted them enough to come to the shelter. At nine years old, he now naps on a sofa with a retired couple.',
     steps: ['Earned trust slowly', 'Health check and vaccines', 'Adopted at nine years old'],
+    image: rescueStoryImage3, // image here
   },
 ];
 
