@@ -12,7 +12,7 @@ import com.strayassist.backend.common.ApiException;
 
 @RestController
 @RequestMapping("/api/rescues")
-class RescueController {
+public class RescueController {
 
     private final Rescues rescues;
 
