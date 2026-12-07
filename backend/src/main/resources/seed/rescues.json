@@ -12,7 +12,9 @@
       "Gentle children"
     ],
     "status": "Available",
-    "photos": []
+    "photos": [
+      "/api/photos/badabing.jpg"
+    ]
   },
   {
     "slug": "bada-boom",
@@ -27,7 +29,9 @@
       "Gentle children"
     ],
     "status": "Available",
-    "photos": []
+    "photos": [
+      "/api/photos/badaboom.jpg"
+    ]
   },
   {
     "slug": "bada-bap",
@@ -41,7 +45,9 @@
       "Adults"
     ],
     "status": "Available",
-    "photos": []
+    "photos": [
+      "/api/photos/badabap.jpg"
+    ]
   },
   {
     "slug": "milo",
@@ -134,3 +140,4 @@
     "photos": []
   }
 ]
+
