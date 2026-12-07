@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, PawPrint } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { RescuePhoto } from './rescue-photo';
 import { siteButtonClasses } from './site-button';
 import type { Rescue } from '@/data/rescues';
 
@@ -7,14 +8,8 @@ import type { Rescue } from '@/data/rescues';
 export function RescueCard({ rescue }: { rescue: Rescue }) {
   return (
     <article className='overflow-hidden rounded-[10px] border border-line-strong bg-card transition-transform hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(17,18,20,0.07)]'>
-      {/* Photo area: shows a paw icon until real animal photos are added. */}
-      <div className='flex aspect-[1.25] items-center justify-center bg-surface-soft text-line-strong'>
-        <PawPrint
-          aria-label={`${rescue.name} photo placeholder`}
-          className='size-[52px]'
-          strokeWidth={1.25}
-        />
-      </div>
+      {/* Photo area: the animal's photo, or a paw icon when it has none. */}
+      <RescuePhoto rescue={rescue} className='aspect-[1.25]' />
       <div className='flex items-end justify-between gap-3 border-t border-line-strong p-[26px]'>
         <div>
           <p className='text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground'>
