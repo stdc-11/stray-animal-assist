@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowLeft, ArrowRight, Heart, MapPin, PawPrint, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Heart, MapPin, ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/site/container';
 import { SiteLayout } from '@/components/site/site-layout';
 import { siteButtonClasses } from '@/components/site/site-button';
 import { RescueCard } from '@/components/site/rescue-card';
+import { RescuePhoto } from '@/components/site/rescue-photo';
 import { pageHead } from '@/components/site/page-header';
 import { getRescue, getRescues, getShelter, orNotFound } from '@/lib/api';
 
@@ -67,13 +68,11 @@ function RescueDetail() {
         </Link>
 
         <div className='mt-6 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start'>
-          <div className='flex aspect-[4/3] items-center justify-center rounded-2xl border border-line-strong bg-surface-soft text-line-strong'>
-            <PawPrint
-              aria-label={`${rescue.name} photo placeholder`}
-              className='size-24'
-              strokeWidth={1}
-            />
-          </div>
+          <RescuePhoto
+            rescue={rescue}
+            large
+            className='aspect-[4/3] rounded-2xl border border-line-strong'
+          />
 
           <div>
             <p className='text-[13px] font-semibold uppercase tracking-[0.12em] text-plum'>
