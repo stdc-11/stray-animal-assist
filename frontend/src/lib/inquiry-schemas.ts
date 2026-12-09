@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Validation rules for every form on the site. They run in the browser only (there is no backend yet).
+// Validation rules for every form on the site.
 
 // Photo limits and the minimum adopter age.
 export const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
