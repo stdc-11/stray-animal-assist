@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heart, Menu, X } from 'lucide-react';
+import { Heart, LayoutDashboard, Menu, X } from 'lucide-react';
 import { mainNav } from '@/data/nav';
 import { SiteButtonLink } from './site-button';
 import { Container } from './container';
@@ -11,7 +11,7 @@ import { SmartLink } from './smart-link';
 const linkClass =
   'text-base font-medium text-foreground transition-colors hover:text-muted-foreground';
 
-/** Top bar with the logo, main menu and Donate button. On phones it collapses into a menu button. */
+/** Top bar with the logo, main menu and Donate/Admin buttons. On phones it collapses into a menu button. */
 export function Navbar() {
   // Whether the phone menu is open.
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -36,10 +36,16 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <SiteButtonLink to='/donate' variant='secondary' className='ml-9'>
-            Donate
-            <Heart aria-hidden='true' className='size-[18px]' strokeWidth={2} />
-          </SiteButtonLink>
+          <div className='ml-9 flex items-center gap-2.5'>
+            <SiteButtonLink to='/donate' variant='secondary'>
+              Donate
+              <Heart aria-hidden='true' className='size-[18px]' strokeWidth={2} />
+            </SiteButtonLink>
+            <SiteButtonLink to='/admin' variant='soft'>
+              <LayoutDashboard aria-hidden='true' className='size-[17px]' strokeWidth={2} />
+              Admin
+            </SiteButtonLink>
+          </div>
         </nav>
 
         {/* Phone menu button (hidden on desktop). */}
@@ -70,10 +76,26 @@ export function Navbar() {
                   {item.label}
                 </SmartLink>
               ))}
-            <SiteButtonLink to='/donate' variant='secondary' className='mt-2 w-full'>
-              Donate
-              <Heart aria-hidden='true' className='size-[18px]' />
-            </SiteButtonLink>
+            <div className='mt-2 flex flex-col gap-2'>
+              <SiteButtonLink
+                to='/donate'
+                variant='secondary'
+                className='w-full'
+                onClick={() => setMobileOpen(false)}
+              >
+                Donate
+                <Heart aria-hidden='true' className='size-[18px]' />
+              </SiteButtonLink>
+              <SiteButtonLink
+                to='/admin'
+                variant='soft'
+                className='w-full'
+                onClick={() => setMobileOpen(false)}
+              >
+                <LayoutDashboard aria-hidden='true' className='size-[17px]' />
+                Admin
+              </SiteButtonLink>
+            </div>
           </Container>
         </nav>
       )}

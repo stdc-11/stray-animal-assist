@@ -18,6 +18,7 @@ describe('App routing', () => {
     '/adopt/inquiry',
     '/rescue/inquiry',
     '/donate',
+    '/admin',
     '/volunteer',
     '/stories',
     '/resources/adoption-guide',

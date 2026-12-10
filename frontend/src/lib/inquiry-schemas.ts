@@ -297,3 +297,29 @@ export const photoRules = {
   homePhotos: { min: 1, max: 4, label: 'Home photos' },
   animalPhotos: { min: 0, max: 5, label: 'Photos' },
 } as const;
+
+/* ---------------- Admin Rescue Profile ---------------- */
+
+export const rescueTypeOptions = ['Dog', 'Cat'] as const;
+export const rescueGenderOptions = ['Male', 'Female'] as const;
+export const rescueStatusOptions = ['Available', 'Pending', 'Adopted', 'Fostered'] as const;
+export const goodWithOptions = [
+  'Children',
+  'Gentle children',
+  'Older children',
+  'Adults',
+  'Other dogs',
+  'Other cats',
+] as const;
+
+export const rescueProfileSchema = z.object({
+  name: text('Name', 80),
+  type: choice('animal type', rescueTypeOptions),
+  age: text('Age', 40),
+  gender: choice('gender', rescueGenderOptions),
+  shelter: text('Shelter', 80),
+  status: choice('status', rescueStatusOptions),
+  personality: longText('Personality', 10),
+  goodWith: z.array(z.string().trim().min(1)).default([]),
+});
+

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdoptRouteImport } from './routes/adopt'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as RescuesRouteImport } from './routes/rescues'
@@ -27,6 +28,11 @@ import { Route as SheltersSlugRouteImport } from './routes/shelters.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdoptRoute = AdoptRouteImport.update({
@@ -97,6 +103,7 @@ const SheltersSlugRoute = SheltersSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/adopt': typeof AdoptRouteWithChildren
   '/donate': typeof DonateRoute
   '/rescues': typeof RescuesRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/donate': typeof DonateRoute
   '/rescues': typeof RescuesRoute
   '/stories': typeof StoriesRoute
@@ -129,6 +137,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/adopt': typeof AdoptRouteWithChildren
   '/donate': typeof DonateRoute
   '/rescues': typeof RescuesRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/adopt'
     | '/donate'
     | '/rescues'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/donate'
     | '/rescues'
     | '/stories'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/adopt'
     | '/donate'
     | '/rescues'
@@ -195,6 +207,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   AdoptRoute: typeof AdoptRouteWithChildren
   DonateRoute: typeof DonateRoute
   RescuesRoute: typeof RescuesRoute
@@ -215,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/adopt': {
@@ -325,6 +345,7 @@ const AdoptRouteWithChildren = AdoptRoute._addFileChildren(AdoptRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   AdoptRoute: AdoptRouteWithChildren,
   DonateRoute: DonateRoute,
   RescuesRoute: RescuesRoute,
