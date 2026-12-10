@@ -1,7 +1,13 @@
 node_modules/
 dist/
+tmp/
+temp/
 .git/
 .gitignore
 .env
 .env.*
+deploy_key
+deploy_key.pub
+*.pem
+*.key
 .DS_Store

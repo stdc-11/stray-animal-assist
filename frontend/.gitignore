@@ -7,6 +7,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Temporary files
+tmp/
+temp/
+
 node_modules/
 dist
 dist-ssr
@@ -16,6 +20,12 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+
+# SSH private/public keys
+deploy_key
+deploy_key.pub
+*.pem
+*.key
 
 .wrangler/
 .dev.vars

@@ -1,7 +1,8 @@
 # Logs
 logs
 *.log
-
+.env
+.env.*
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -11,3 +12,5 @@ logs
 *.njsproj
 *.sln
 *.sw?
+deploy_key
+deploy_key.pub
