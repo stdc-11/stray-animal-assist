@@ -322,4 +322,3 @@ export const rescueProfileSchema = z.object({
   personality: longText('Personality', 10),
   goodWith: z.array(z.string().trim().min(1)).default([]),
 });
-
