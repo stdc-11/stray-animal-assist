@@ -11,6 +11,7 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   server: {
+    allowedHosts: ['sb-q01r5lwf76ep.vercel.run', '.vercel.run']
     proxy: {
       '/api': {
         target: proxyTarget,
