@@ -6,6 +6,7 @@ import { SiteLayout } from '@/components/site/site-layout';
 import { RescueCard } from '@/components/site/rescue-card';
 import { pageHead } from '@/components/site/page-header';
 import type { Shelter } from '@/data/rescues';
+import { useRescuesQuery, useSheltersQuery } from '@/lib/admin-queries';
 import { getRescues, getShelters } from '@/lib/api';
 
 // /rescues — grid of every animal available for adoption, with filters and page numbers.
@@ -64,7 +65,12 @@ type FilterKey = 'type' | 'shelter' | 'gender';
 
 /** The rescues list page. */
 function RescuePage() {
-  const { rescues, shelters } = Route.useLoaderData();
+  const loaderData = Route.useLoaderData();
+  const { data: rescues = loaderData.rescues } = useRescuesQuery(
+    { status: 'Available' },
+    loaderData.rescues,
+  );
+  const { data: shelters = loaderData.shelters } = useSheltersQuery(loaderData.shelters);
   const filters = useMemo(() => buildFilters(shelters), [shelters]);
   // The chosen value for each filter.
   const [selected, setSelected] = useState<Record<FilterKey, string>>({

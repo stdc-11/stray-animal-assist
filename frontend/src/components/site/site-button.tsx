@@ -67,7 +67,7 @@ export function SiteButtonLink({
   className,
   children,
   ...rest
-}: CommonProps & { to: string; 'aria-label'?: string }) {
+}: CommonProps & { to: string; onClick?: () => void; 'aria-label'?: string }) {
   return (
     <SmartLink to={to} className={siteButtonClasses(variant, size, className)} {...rest}>
       {children}
