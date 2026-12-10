@@ -7,14 +7,9 @@
     "gender": "Male",
     "shelter": "talisay",
     "personality": "A curious little explorer who loves chasing string and napping in sunny spots.",
-    "goodWith": [
-      "Other cats",
-      "Gentle children"
-    ],
+    "goodWith": ["Other cats", "Gentle children"],
     "status": "Available",
-    "photos": [
-      "/api/photos/badabing.jpg"
-    ]
+    "photos": ["/api/photos/badabing.jpg"]
   },
   {
     "slug": "bada-boom",
@@ -24,14 +19,9 @@
     "gender": "Male",
     "shelter": "tanauan",
     "personality": "Bada-bing's brother. Loud purrs, big appetite and always first to say hello.",
-    "goodWith": [
-      "Other cats",
-      "Gentle children"
-    ],
+    "goodWith": ["Other cats", "Gentle children"],
     "status": "Available",
-    "photos": [
-      "/api/photos/badaboom.jpg"
-    ]
+    "photos": ["/api/photos/badaboom.jpg"]
   },
   {
     "slug": "bada-bap",
@@ -41,13 +31,9 @@
     "gender": "Female",
     "shelter": "talisay",
     "personality": "Calm and independent. She likes a quiet home where she can choose when to cuddle.",
-    "goodWith": [
-      "Adults"
-    ],
+    "goodWith": ["Adults"],
     "status": "Available",
-    "photos": [
-      "/api/photos/badabap.jpg"
-    ]
+    "photos": ["/api/photos/badabap.jpg"]
   },
   {
     "slug": "milo",
@@ -57,12 +43,9 @@
     "gender": "Male",
     "shelter": "tanauan",
     "personality": "A steady, friendly dog who enjoys slow walks and leaning against your legs.",
-    "goodWith": [
-      "Children",
-      "Other dogs"
-    ],
+    "goodWith": ["Children", "Other dogs"],
     "status": "Available",
-    "photos": []
+    "photos": ["/api/photos/milo.jpg"]
   },
   {
     "slug": "luna",
@@ -72,12 +55,9 @@
     "gender": "Female",
     "shelter": "talisay",
     "personality": "Playful and chatty. Luna will follow you from room to room to see what you are up to.",
-    "goodWith": [
-      "Other cats",
-      "Children"
-    ],
+    "goodWith": ["Other cats", "Children"],
     "status": "Available",
-    "photos": []
+    "photos": ["/api/photos/luna.jpg"]
   },
   {
     "slug": "penny",
@@ -87,27 +67,9 @@
     "gender": "Female",
     "shelter": "tanauan",
     "personality": "Shy at first, then endlessly loyal. Penny does best with a patient, calm family.",
-    "goodWith": [
-      "Adults",
-      "Calm dogs"
-    ],
+    "goodWith": ["Adults", "Calm dogs"],
     "status": "Available",
-    "photos": []
-  },
-  {
-    "slug": "choco",
-    "name": "Choco",
-    "type": "Dog",
-    "age": "8 months",
-    "gender": "Male",
-    "shelter": "talisay",
-    "personality": "A bouncy puppy still learning his manners. Loves toys, treats and meeting new people.",
-    "goodWith": [
-      "Children",
-      "Other dogs"
-    ],
-    "status": "Available",
-    "photos": []
+    "photos": ["/api/photos/penny.jpg"]
   },
   {
     "slug": "mochi",
@@ -117,27 +79,20 @@
     "gender": "Female",
     "shelter": "tanauan",
     "personality": "A gentle lap cat who wants nothing more than a soft blanket and a kind hand.",
-    "goodWith": [
-      "Adults",
-      "Other cats"
-    ],
+    "goodWith": ["Adults", "Other cats"],
     "status": "Available",
-    "photos": []
+    "photos": ["/api/photos/mochi.jpg"]
   },
   {
     "slug": "bantay",
     "name": "Bantay",
-    "type": "Dog",
-    "age": "6 years",
+    "type": "Cat",
+    "age": "3 months",
     "gender": "Male",
     "shelter": "talisay",
-    "personality": "A watchful, loving senior who has plenty of good years left to give.",
-    "goodWith": [
-      "Adults",
-      "Older children"
-    ],
+    "personality": "A watchful, spicy little kitten who's always sleeping and playing.",
+    "goodWith": ["Adults", "Older children"],
     "status": "Available",
-    "photos": []
+    "photos": ["/api/photos/bantay.jpg"]
   }
 ]
-
